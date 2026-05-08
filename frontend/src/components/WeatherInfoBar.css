@@ -1,0 +1,51 @@
+.data-container {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    align-items: center;
+    gap: 8px;
+    width: 70%;
+    height: 21vh;
+    background-color: #000000;
+    border-radius: 50px;
+    font-family: "Inter", sans-serif;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+.data-container p{
+    width: 100%;
+    margin-top: 2%;
+    padding: 1px;
+    font-size: 30px;
+}
+
+.detail-container {
+    display: flex;
+    width: 45%;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    color: #FFFFFF;
+    margin-top: -5%;
+    margin-right: 2%;
+}
+
+.detail-temeprature {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.detail-icons-wi {
+    font-size: 20px;
+    font-weight: 200;
+}
+
+img {
+    width: 80px;
+    height: 80px;
+}
+
+svg {
+    font-size: 40px;
+}
