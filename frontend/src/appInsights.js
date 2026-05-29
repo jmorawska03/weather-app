@@ -1,12 +1,16 @@
 import { ApplicationInsights } from "@microsoft/applicationinsights-web";
 
-export const appInsights = new ApplicationInsights({
-    config: {
-        connectionString: import.meta.env.APPLICATIONINSIGHTS_CONNECTION_STRING,
-        enableCorsCorrelation: true,
-        distributedTracingMode: 2
-    }
-});
+const connectionString = import.meta.env.VITE_APPLICATIONINSIGHTS_CONNECTION_STRING;
 
-appInsights.loadAppInsights();
-appInsights.trackPageView();
+if (connectionString) {
+    const appInsights = new ApplicationInsights({
+        config: {
+            connectionString,
+            enableCorsCorrelation: true,
+            distributedTracingMode: 2
+        }
+    });
+
+    appInsights.loadAppInsights();
+    appInsights.trackPageView();
+}
