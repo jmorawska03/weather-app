@@ -64,7 +64,8 @@ const App: React.FC = () => {
             const response = await fetch(`https://weather-api.azure-api.net/weather-app/getforecast?inputCity=${city}`);
             const data: ForecastResponse = await response.json();
             setForecast(data.cards);
-            setChart(data.chart);
+            setChart(data.chart
+            );
         } catch (error) {
             console.error(error);
         }
