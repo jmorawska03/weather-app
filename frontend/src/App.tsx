@@ -49,7 +49,7 @@ const App: React.FC = () => {
 
     const fetchWeather = async (city: string) => {
         try {
-            const response = await fetch(`https://weather-api.azure-api.net/Weather-app-KICC/GetWeather?inputCity=${city}`);
+            const response = await fetch(`https://weather-api.azure-api.net/weather-app/getweather?inputCity=${city}`);
             const data: Weather = await response.json();
             setWeather(data);
             return true;
@@ -61,7 +61,7 @@ const App: React.FC = () => {
 
     const fetchForecast = async (city: string) => {
         try {
-            const response = await fetch(`https://weather-api.azure-api.net/Weather-app-KICC/GetForecast?inputCity=${city}`);
+            const response = await fetch(`https://weather-api.azure-api.net/weather-app/getforecast?inputCity=${city}`);
             const data: ForecastResponse = await response.json();
             setForecast(data.cards);
             setChart(data.chart);
@@ -72,7 +72,7 @@ const App: React.FC = () => {
 
     const fetchHistory = async (city: string) => {
         try {
-            const response = await fetch(`https://weather-api.azure-api.net/Weather-app-KICC/GetHistory?inputCity=${city}`);
+            const response = await fetch(`https://weather-api.azure-api.net/weather-app/gethistory?inputCity=${city}`);
             const data: History[] = await response.json();
             setHistory(data.slice(0, 7));
         } catch (error) {
