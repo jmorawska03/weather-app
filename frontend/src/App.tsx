@@ -47,21 +47,29 @@ const App: React.FC = () => {
     const [history, setHistory] = useState<History[]>([]);
     const [view, setView] = useState<"main" | "second">("main");
 
-    const fetchWeather = async (city: string) => {
-        try {
-            const response = await fetch(`https://weather-api.azure-api.net/weather-app/getweather?inputCity=${city}`);
-            const data: Weather = await response.json();
-            setWeather(data);
-            return true;
-        } catch (error) {
-            console.error(error);
-            return false;
+   const fetchWeather = async (city: string) => {
+    try {
+        const response = await fetch(`https://weather-api.azure-api.net/weather-app/getweather?inputCity=${city}`, {
+            headers: {
+                "Ocp-Apim-Subscription-Key": import.meta.env.VITE_APIM_SUBSCRIPTION_KEY
+            }
+        });
+        const data: Weather = await response.json();
+        setWeather(data);
+        return true;
+    } catch (error) {
+        console.error(error);
+        return false;
         }
     };
 
     const fetchForecast = async (city: string) => {
         try {
-            const response = await fetch(`https://weather-api.azure-api.net/weather-app/getforecast?inputCity=${city}`);
+            const response = await fetch(`https://weather-api.azure-api.net/weather-app/getforecast?inputCity=${city}`, {
+            headers: {
+                "Ocp-Apim-Subscription-Key": import.meta.env.VITE_APIM_SUBSCRIPTION_KEY
+            }
+        });
             const data: ForecastResponse = await response.json();
             setForecast(data.cards);
             setChart(data.chart
@@ -73,7 +81,11 @@ const App: React.FC = () => {
 
     const fetchHistory = async (city: string) => {
         try {
-            const response = await fetch(`https://weather-api.azure-api.net/weather-app/gethistory?inputCity=${city}`);
+            const response = await fetch(`https://weather-api.azure-api.net/weather-app/gethistory?inputCity=${city}`, {
+            headers: {
+                "Ocp-Apim-Subscription-Key": import.meta.env.VITE_APIM_SUBSCRIPTION_KEY
+            }
+        });
             const data: History[] = await response.json();
             setHistory(data.slice(0, 7));
         } catch (error) {
